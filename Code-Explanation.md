@@ -66,3 +66,28 @@ serialWrite() function is designed to transmit a string of characters (terminate
 > sendData('\r');
 
 > After transmitting all characters in the string, this code sends a newline ('\n') and a carriage return ('\r') character. The newline character moves the cursor to the beginning of the next line, and the carriage return character moves the cursor to the beginning of the current line.
+
+![image](https://github.com/CarloB26/ECE484_HRS/assets/153125389/66349f43-bb7c-49a5-b1ef-c6c59a2cc2c3)
+
+ISR(USART_TX_vect): This ISR is triggered when a UART transmission is completed, indicating that the transmit buffer is ready to accept new data.
+
+> if(serialReadPos != serialWritePos): This condition checks if there is unread data in the serial buffer. It compares the position of the read pointer (serialReadPos) with the position of the write pointer (serialWritePos). If they are not equal, it means there is unread data in the buffer.
+
+> UDR0 = serialBuffer[serialReadPos]: If there is unread data in the buffer, this line sends the next character from the serial buffer (serialBuffer) to the UART Data Register (UDR0). This character will be transmitted over the UART.
+
+> serialReadPos++;: after sending the character, the read pointer (serialReadPos) is incremented to point to the next character in the buffer.
+
+> if (serialReadPos >= TX_BUFFER_SIZE) {
+
+>   serialReadPos++;
+> }
+
+> This condition checks if the read pointer has reached or exceeded the size of the transmit buffer (TX_BUFFER_SIZE). If it has, it increments the read pointer further. This logic seems incorrect as it should reset the read pointer back to the beginning of the buffer when it reaches the end. 
+
+![image](https://github.com/CarloB26/ECE484_HRS/assets/153125389/a73f896b-2d7e-4fb9-9984-9d11bacfdf22)
+
+ISR(ADC_vect): It is triggered when an ADC conversion is completed.
+
+> output = ADC;: This line reads the digital value of the most recent ADC conversion result from the ADC Data Register (ADC) and stores it in the variable output. The ADC typically converts an analog input voltage into a digital value, which is then stored in this register. 
+
+> startConversion();: After reading the ADC value, this line initiates a new ADC conversion by calling the startConversion() function. This function likely triggers the start of a new ADC conversion cycle, allowing the ADC to sample a new analog input signal and convert it to a digital value.
