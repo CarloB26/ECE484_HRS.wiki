@@ -1,4 +1,3 @@
-**HARDWARE OVERVIEW**
 
 The front of the sensor, with the heart logo, is where you put your finger. You’ll also notice a tiny circular opening through which the Kingbright’s reverse mounted green LED shines.
 
